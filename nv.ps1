@@ -48,6 +48,7 @@ param(
     [int]$MaxRuns = 0,
     [switch]$Force,
     [ValidateSet('Cli','AppExe')][string]$Via,
+    [Alias('h','-help')][switch]$Help,
     [Parameter(Position=3, ValueFromRemainingArguments=$true)][string[]]$Rest
 )
 
@@ -350,7 +351,7 @@ NOTE: NordVPN's CLI has no protocol/city flag - 'connect' uses the app's protoco
 }
 
 # ---- dispatch (route the command word to an action) / 分发（把命令词路由到动作） ----
-$c = if ($Command) { $Command.ToLower() } else { 'status' }
+$c = if ($Help) { 'help' } elseif ($Command) { $Command.ToLower() } else { 'status' }
 switch ($c) {
     'status'     { Get-NordStatus -Verify:$useVerify | Out-Null }
     'st'         { Get-NordStatus -Verify:$useVerify | Out-Null }
